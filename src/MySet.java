@@ -83,11 +83,38 @@ public class MySet<E> implements Set<E> {
 
     @Override
     public Object[] toArray() {
-        return null;
+        return map.keySet().toArray();
     }
 
     @Override
     public <T> T[] toArray(T[] a) {
-        return null;
+        return map.keySet().toArray(a);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof Set<?> other)) {
+            return false;
+        }
+
+        return size() == other.size()
+                && containsAll(other);
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+
+        for (E element : this) {
+            if (element != null) {
+                hash += element.hashCode();
+            }
+        }
+
+        return hash;
     }
 }
